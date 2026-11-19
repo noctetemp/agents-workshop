@@ -1,0 +1,32 @@
+{
+  "name": "Agents Workshop · Harbor Desktop",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+
+  // The virtual desktop: TigerVNC (screen + VNC server), fluxbox (window manager),
+  // noVNC + websockify (the desktop in your browser), xdotool (the agent's hands).
+  "postCreateCommand": "sudo rm -f /etc/apt/sources.list.d/yarn.list && sudo apt-get update -q && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends tigervnc-standalone-server fluxbox novnc websockify xdotool x11-xserver-utils python3-tk fonts-dejavu-core procps && pip install -q -r requirements.txt",
+  "postStartCommand": "bash desktop.sh",
+
+  "containerEnv": { "DISPLAY": ":1" },
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": { "label": "Harbor Desktop (noVNC)", "onAutoForward": "notify" }
+  },
+
+  "secrets": {
+    "ANTHROPIC_API_KEY": {
+      "description": "Anthropic API key for the workshop notebooks (ask your facilitator).",
+      "documentationUrl": "https://docs.github.com/en/codespaces/managing-your-codespaces/managing-your-account-specific-secrets-for-github-codespaces"
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-toolsai.jupyter"],
+      "settings": { "python.defaultInterpreterPath": "/usr/local/bin/python" }
+    },
+    "codespaces": {
+      "openFiles": ["session2_computer_use_en.ipynb", "session2_computer_use_ja.ipynb"]
+    }
+  }
+}
