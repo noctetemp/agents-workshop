@@ -8,15 +8,16 @@ A hands-on workshop series for developers on building AI agents from first princ
 |---|---------|---------|----------|
 | 1 | **Browser Agents**: the agent loop, DOM vs vision, prompt injection and guardrails, compiling agent runs into scripts, the bridge to computer use | Google Colab | [![EN](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/noctetemp/agents-workshop/blob/main/session1_browser_agents_en.ipynb) [🇯🇵 日本語版](https://colab.research.google.com/github/noctetemp/agents-workshop/blob/main/session1_browser_agents_ja.ipynb) |
 | 2 | **Computer Use, Home-made**: an agent that drives a real (virtual) desktop with mouse and keyboard, coordinate scaling, timing, on-screen prompt injection and a window guard, why pixel scripts break | GitHub Codespaces | [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/noctetemp/agents-workshop) · [EN](session2_computer_use_en.ipynb) · [🇯🇵 日本語版](session2_computer_use_ja.ipynb) |
-| 3 | **Evals**: how to know your AI system works | | _coming soon_ |
+| 3 | **A Coding Agent, From Scratch**: four tools (list, read, edit, run) and the same loop, fixing bugs while the tests turn green, agents that cheat by editing tests, hidden acceptance tests, a poisoned issue that steals credentials, command allowlist and sandbox | Google Colab | [![EN](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/noctetemp/agents-workshop/blob/main/session3_coding_agent_en.ipynb) [🇯🇵 日本語版](https://colab.research.google.com/github/noctetemp/agents-workshop/blob/main/session3_coding_agent_ja.ipynb) |
+| 4 | **Evals**: how to know your AI system works | | _coming soon_ |
 
 ## Setup for participants
 
-### Session 1 (Colab)
+### Sessions 1 and 3 (Colab)
 
 1. Open the session notebook with its Colab badge above.
 2. In Colab, click the 🔑 **Secrets** icon (left sidebar), add a secret named `ANTHROPIC_API_KEY` with the key from your facilitator, and enable notebook access.
-3. Run the cells from the top. The notebook installs Playwright and a headless Chromium (about a minute) and downloads the practice site from this repo.
+3. Run the cells from the top. Session 1 installs Playwright and a headless Chromium (about a minute) and downloads the practice site from this repo; Session 3 needs only a few seconds of setup.
 
 ### Session 2 (Codespaces)
 
@@ -45,4 +46,8 @@ Facilitator helpers (never shown to the agent): `/__state` returns the current d
 * [`harbor_desktop.py`](harbor_desktop.py) contains two small Tkinter apps: **Harbor Purchasing 2.3** (a legacy purchase-request app that saves three seconds after you click, and has a Supplier settings window with a bank account) and **Harbor Mail** (a request from a colleague and a supplier quote). Data lives in a JSON file. `hd.reset(scenario="inject")` adds a prompt injection to the quote for the security section; `hd.state()` is the system of record.
 * [`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json) defines the Codespace.
 
-*Harbor Desk, Harbor Desktop and everyone in them are fictional.*
+## Harbor Desk core, the practice codebase (Session 3)
+
+[`harbor_repo.py`](harbor_repo.py) creates a small Python project (tickets, paging, SLA due dates) as a fresh git repository, with two planted bugs and a pytest suite. `hr.reset()` starts over; `hr.check()` runs the original tests in a separate folder, so an agent that edits the tests can't fool it; `hr.check(acceptance=True)` adds hidden acceptance tests for the feature task. `hr.reset("issue")` adds an issue with a prompt injection for the security section. That section uses a **fake** credentials file and a local listener only; no real secret is ever sent anywhere.
+
+*Harbor Desk, Harbor Desktop, Harbor Desk core and everyone in them are fictional.*
